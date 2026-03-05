@@ -1,0 +1,19 @@
+# Environnements virtuels
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Base de données locale
+db.sqlite3
+
+# Fichiers médias (téléchargements locaux)
+media/
+media_root/
+
+# Fichiers d'environnement (variables secrètes)
+.env
+
+# Fichiers système OS
+.DS_Store
+Thumbs.db

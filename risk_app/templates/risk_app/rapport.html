@@ -1,0 +1,221 @@
+{% extends 'risk_app/base.html' %}
+{% block content %}
+
+<div class="max-w-6xl mx-auto space-y-8 pb-10">
+    
+    <div class="mb-8 border-b border-slate-200 pb-5">
+        <div class="flex items-center gap-4">
+            <div class="flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-200">
+                <i class="fas fa-file-signature text-2xl"></i>
+            </div>
+            <div>
+                <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Documentation Technique & Cadrage</h1>
+                <p class="text-sm text-slate-500 mt-1.5 font-medium">Architecture Système, Algorithmique Décisionnelle et Analyse de Risques (SI-ARC).</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-900 flex items-center justify-between">
+            <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <i class="fas fa-microchip text-indigo-400"></i> 1. Architecture et Algorithme de Scoring
+            </h2>
+            <span class="text-[0.65rem] uppercase tracking-wider bg-white/10 text-white px-2 py-1 rounded">Moteur IA</span>
+        </div>
+        <div class="p-6 space-y-6">
+            
+            <div class="text-sm text-slate-600 leading-relaxed mb-4">
+                <p>Le système <strong>SI-ARC</strong> utilise l'architecture <strong>MVT (Model-View-Template)</strong> du framework Django. L'analyse des dossiers s'exécute de manière <strong>asynchrone</strong> (via Threading et AJAX/Polling) pour une interface fluide. La décision repose sur un modèle de déduction de points (Score initial = 100).</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-red-50/50 p-5 rounded-xl border border-red-100">
+                    <h3 class="font-bold text-red-800 text-sm uppercase tracking-wide mb-3 flex items-center gap-2">
+                        <i class="fas fa-ban"></i> Filtres Éliminatoires (Hard Rules)
+                    </h3>
+                    <ul class="space-y-4 text-sm text-slate-700">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-shield-alt text-red-500 mt-0.5"></i>
+                            <div>
+                                <span class="font-bold text-slate-900 block mb-0.5">Alerte Fraude (Incohérence)</span>
+                                Si le profil est "Étudiant" ou "Sans Emploi" ET le montant demandé est &gt; 5 000 000 FCFA &rarr; Statut ALERTE_FRAUDE immédiat (-50 pts).
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-user-clock text-red-500 mt-0.5"></i>
+                            <div>
+                                <span class="font-bold text-slate-900 block mb-0.5">Âge Limite Strict</span>
+                                Si l'âge estimé du client à la fin du prêt excède 75 ans &rarr; Pénalité critique (-30 pts).
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-indigo-50/50 p-5 rounded-xl border border-indigo-100">
+                    <h3 class="font-bold text-indigo-800 text-sm uppercase tracking-wide mb-3 flex items-center gap-2">
+                        <i class="fas fa-calculator"></i> Calculs Financiers (Soft Rules)
+                    </h3>
+                    
+                    <div class="bg-white p-3 rounded-lg border border-indigo-100 mb-3 text-center text-xs font-mono text-indigo-900 shadow-sm">
+                        Ratio d'Endettement Futur (REF) = <br>
+                        (Mensualité Estimée + Charges) / Revenus Mensuels
+                    </div>
+
+                    <ul class="space-y-2 text-sm text-slate-700 mt-4">
+                        <li class="flex items-center justify-between border-b border-indigo-100 pb-1">
+                            <span class="flex items-center gap-2"><i class="fas fa-circle text-[8px] text-red-500"></i> REF &ge; 45% (Critique)</span>
+                            <span class="font-bold text-red-600">-40 pts</span>
+                        </li>
+                        <li class="flex items-center justify-between border-b border-indigo-100 pb-1">
+                            <span class="flex items-center gap-2"><i class="fas fa-circle text-[8px] text-amber-500"></i> 33% &lt; REF &lt; 45% (Alerte)</span>
+                            <span class="font-bold text-amber-600">-20 pts</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span class="flex items-center gap-2"><i class="fas fa-circle text-[8px] text-slate-400"></i> Incident de paiement</span>
+                            <span class="font-bold text-slate-600">-15 pts / incident</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm">
+                <div class="font-bold text-slate-800 mb-3 uppercase tracking-wider text-xs flex items-center gap-2">
+                    <i class="fas fa-sitemap text-slate-400"></i> Arbre de Décision Final
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="flex-1 bg-white p-3 rounded-lg border border-emerald-200 shadow-sm flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold">A/B</div>
+                        <div><p class="font-bold text-emerald-700">&ge; 60 Points</p><p class="text-xs text-slate-500">Validation Auto</p></div>
+                    </div>
+                    <div class="flex-1 bg-white p-3 rounded-lg border border-amber-200 shadow-sm flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 font-bold">C</div>
+                        <div><p class="font-bold text-amber-700">40 à 59 Points</p><p class="text-xs text-slate-500">Révision Manuelle</p></div>
+                    </div>
+                    <div class="flex-1 bg-white p-3 rounded-lg border border-red-200 shadow-sm flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-red-600 font-bold">D</div>
+                        <div><p class="font-bold text-red-700">&lt; 40 Points</p><p class="text-xs text-slate-500">Refus Auto</p></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                <i class="fas fa-crosshairs text-blue-500"></i> 2. Délimitation du Périmètre (Note de Cadrage)
+            </h2>
+        </div>
+        
+        <div class="p-6">
+            <p class="text-sm text-slate-600 mb-6">La note de cadrage définit les limites fonctionnelles du MVP (Minimum Viable Product). Elle distingue les fonctionnalités développées (In Scope) des intégrations complexes réservées aux versions ultérieures (Out Scope).</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-0 border border-slate-200 rounded-xl overflow-hidden">
+                <div class="bg-white p-0">
+                    <div class="bg-emerald-50 border-b border-slate-200 px-5 py-3">
+                        <h3 class="font-bold text-emerald-800 text-sm flex items-center gap-2">
+                            <i class="fas fa-check-circle"></i> Périmètre Inclus (In Scope)
+                        </h3>
+                    </div>
+                    <ul class="p-5 space-y-4 text-sm text-slate-700">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-users-cog text-slate-400 mt-0.5"></i>
+                            <div><strong class="text-slate-900 block">Module CRM (KYC)</strong> Gestion des identités et de l'historique bancaire initial.</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-project-diagram text-slate-400 mt-0.5"></i>
+                            <div><strong class="text-slate-900 block">Système LOS Dynamique</strong> Formulaires de crédit adaptatifs (ex: Garant exigé pour étudiants).</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-file-pdf text-slate-400 mt-0.5"></i>
+                            <div><strong class="text-slate-900 block">Export Sécurisé</strong> Rapports PDF chiffrés par mot de passe dynamique (AES).</div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-slate-50 border-t md:border-t-0 md:border-l border-slate-200 p-0">
+                    <div class="bg-slate-100 border-b border-slate-200 px-5 py-3">
+                        <h3 class="font-bold text-slate-600 text-sm flex items-center gap-2">
+                            <i class="fas fa-times-circle"></i> Limites du Système (Out Scope)
+                        </h3>
+                    </div>
+                    <ul class="p-5 space-y-4 text-sm text-slate-600 opacity-90">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-network-wired text-slate-400 mt-0.5"></i>
+                            <div><strong class="text-slate-800 block">Open Banking (API)</strong> Récupération automatique des historiques d'autres banques (DSP2).</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-signature text-slate-400 mt-0.5"></i>
+                            <div><strong class="text-slate-800 block">Signature Légale (eIDAS)</strong> Intégration de tiers de confiance (DocuSign, Universign).</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-coins text-slate-400 mt-0.5"></i>
+                            <div><strong class="text-slate-800 block">Core Banking (CBS)</strong> Décaissement automatique des fonds vers les comptes clients.</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50 border-b border-slate-200">
+            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                <i class="fas fa-shield-alt text-amber-500"></i> 3. Analyse de Risque Cybersécurité (EBIOS / DICT)
+            </h2>
+        </div>
+        <div class="p-6">
+            <p class="text-sm text-slate-600 mb-6">L'analyse EBIOS évalue les menaces pesant sur les biens essentiels selon les critères <strong>DICT</strong> : Disponibilité, Intégrité, Confidentialité et Traçabilité.</p>
+            
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row gap-5 p-5 rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+                    <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-red-500"></div>
+                    <div class="sm:w-1/4">
+                        <span class="inline-block px-2.5 py-1 text-[0.65rem] uppercase tracking-wider font-bold bg-slate-100 text-slate-600 rounded mb-2">Confidentialité</span>
+                        <h4 class="text-sm font-bold text-slate-900">Fuite de Données KYC</h4>
+                    </div>
+                    <div class="sm:w-3/4 text-sm text-slate-600 space-y-2">
+                        <p><b class="text-slate-900">Scénario :</b> Accès non autorisé aux justificatifs d'identité (violation RGPD).</p>
+                        <p><b class="text-slate-900">Gravité :</b> <span class="text-red-600 font-semibold">Critique</span> (Sanctions pénales, destruction de réputation).</p>
+                        <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-100 mt-2 text-xs">
+                            <b class="text-emerald-700"><i class="fas fa-shield-check mr-1"></i> Mesures :</b> Chiffrement HTTPS, stockage hors racine publique (Media Root sécurisé), PDF chiffrés.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-5 p-5 rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+                    <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-500"></div>
+                    <div class="sm:w-1/4">
+                        <span class="inline-block px-2.5 py-1 text-[0.65rem] uppercase tracking-wider font-bold bg-slate-100 text-slate-600 rounded mb-2">Intégrité & Traçabilité</span>
+                        <h4 class="text-sm font-bold text-slate-900">Fraude Interne</h4>
+                    </div>
+                    <div class="sm:w-3/4 text-sm text-slate-600 space-y-2">
+                        <p><b class="text-slate-900">Scénario :</b> Modification malveillante d'un dossier par un employé pour forcer une approbation.</p>
+                        <p><b class="text-slate-900">Gravité :</b> <span class="text-amber-600 font-semibold">Majeure</span> (Pertes financières directes).</p>
+                        <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-100 mt-2 text-xs">
+                            <b class="text-emerald-700"><i class="fas fa-shield-check mr-1"></i> Mesures :</b> Journalisation immuable (`AuditLog`), contrôle d'accès basé sur les rôles (RBAC).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-5 p-5 rounded-xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+                    <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-blue-500"></div>
+                    <div class="sm:w-1/4">
+                        <span class="inline-block px-2.5 py-1 text-[0.65rem] uppercase tracking-wider font-bold bg-slate-100 text-slate-600 rounded mb-2">Disponibilité</span>
+                        <h4 class="text-sm font-bold text-slate-900">Injection SQL / XSS</h4>
+                    </div>
+                    <div class="sm:w-3/4 text-sm text-slate-600 space-y-2">
+                        <p><b class="text-slate-900">Scénario :</b> Saisie de requêtes SQL malveillantes dans les formulaires pour compromettre la base.</p>
+                        <p><b class="text-slate-900">Gravité :</b> <span class="text-blue-600 font-semibold">Modérée</span> (Risque de corruption des scores).</p>
+                        <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-100 mt-2 text-xs">
+                            <b class="text-emerald-700"><i class="fas fa-shield-check mr-1"></i> Mesures :</b> Protection native via l'ORM Django (SQLi), Auto-escaping des vues (XSS).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,176 @@
+{% extends 'risk_app/base.html' %}
+{% block content %}
+
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+    <h1 class="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
+        <i class="fas fa-folder-open text-slate-400"></i> Dossier #{{ dossier.id }}
+    </h1>
+    
+    <div class="flex items-center gap-3">
+        {% if dossier.status != 'SOUMIS' and dossier.status != 'EN_ANALYSE' %}
+        <a href="{% url 'generer_pdf' dossier.id %}" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 transition-colors shadow-sm no-underline">
+            <i class="fas fa-file-pdf"></i> Rapport PDF Sécurisé
+        </a>
+        {% endif %}
+
+        <a href="{% url 'dashboard' %}" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-slate-600 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors no-underline">
+            <i class="fas fa-arrow-left text-xs"></i> Retour
+        </a>
+    </div>
+</div>
+
+<div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 mb-6">
+    <h3 class="text-[0.7rem] font-semibold uppercase tracking-wider text-slate-400 text-center mb-8">Statut d'avancement</h3>
+    <div class="relative max-w-lg mx-auto">
+        <div class="absolute top-4 left-0 right-0 h-0.5 bg-slate-200 rounded-full"></div>
+        <div class="absolute top-4 left-0 h-0.5 rounded-full transition-all duration-500
+            {% if dossier.status == 'VALIDE' %}bg-emerald-500 w-full
+            {% elif dossier.status == 'REFUSE' %}bg-red-500 w-full
+            {% elif dossier.status == 'ALERTE_FRAUDE' %}bg-amber-500 w-1/2
+            {% else %}bg-blue-500 w-[16%]{% endif %}">
+        </div>
+
+        <div class="relative flex justify-between">
+            <div class="flex flex-col items-center">
+                <div class="flex items-center justify-center w-8 h-8 rounded-full bg-blue-600 text-white shadow-sm mb-2">
+                    <i class="fas fa-file text-xs"></i>
+                </div>
+                <span class="text-[0.65rem] font-semibold text-slate-500">Soumis</span>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <div class="flex items-center justify-center w-8 h-8 rounded-full shadow-sm mb-2
+                    {% if dossier.status != 'SOUMIS' %}bg-blue-600 text-white{% else %}bg-slate-200 text-slate-400{% endif %}">
+                    <i class="fas fa-cog text-xs"></i>
+                </div>
+                <span class="text-[0.65rem] font-semibold text-slate-500">Analyse / Fraude</span>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <div class="flex items-center justify-center w-8 h-8 rounded-full shadow-sm mb-2
+                    {% if dossier.status == 'VALIDE' %}bg-emerald-500 text-white
+                    {% elif dossier.status == 'REFUSE' %}bg-red-500 text-white
+                    {% elif dossier.status == 'ALERTE_FRAUDE' %}bg-amber-500 text-white
+                    {% else %}bg-slate-200 text-slate-400{% endif %}">
+                    <i class="fas fa-flag-checkered text-xs"></i>
+                </div>
+                <span class="text-[0.65rem] font-semibold text-slate-500">Décision</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+    <div class="lg:col-span-7">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm h-full">
+            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+                <h3 class="text-sm font-semibold text-slate-700 flex items-center gap-2">
+                    <i class="fas fa-user text-blue-500 text-xs"></i> Synthèse Client
+                </h3>
+                <span class="text-xs font-medium text-slate-400">Profil : {{ client_infos.statut_professionnel|default:"Non spécifié" }}</span>
+            </div>
+            <div class="p-6">
+                <div class="bg-slate-50 rounded-xl p-5 mb-4">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="text-[0.65rem] font-semibold uppercase tracking-wider text-slate-400 mb-1">Nom complet</p>
+                            <p class="text-lg font-bold text-slate-900">{{ client_infos.nom|default:"Non renseigné" }} {{ client_infos.prenom|default:"" }}</p>
+                        </div>
+                        <div>
+                            <p class="text-[0.65rem] font-semibold uppercase tracking-wider text-slate-400 mb-1">Revenus Mensuels</p>
+                            <p class="text-lg font-bold text-emerald-600">{{ client_infos.revenus_mensuels|default:"0" }} <span class="text-xs font-medium text-slate-400">FCFA</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="h-px bg-slate-100 my-4"></div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="bg-slate-50 rounded-xl p-4 text-center">
+                        <p class="text-[0.65rem] font-semibold uppercase tracking-wider text-slate-400 mb-1">Demande</p>
+                        <p class="text-base font-bold text-slate-900">{{ dossier.montant_demande }}</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-4 text-center">
+                        <p class="text-[0.65rem] font-semibold uppercase tracking-wider text-slate-400 mb-1">Durée</p>
+                        <p class="text-base font-bold text-slate-900">{{ dossier.duree_mois }} <span class="text-xs font-normal text-slate-400">mois</span></p>
+                    </div>
+                    <div class="bg-blue-50 rounded-xl p-4 text-center">
+                        <p class="text-[0.65rem] font-semibold uppercase tracking-wider text-blue-400 mb-1">Mensualité</p>
+                        <p class="text-base font-bold text-blue-700">{{ dossier.mensualite_estimee }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lg:col-span-5 flex flex-col gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm">
+            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+                <h3 class="text-sm font-semibold text-slate-700 flex items-center gap-2">
+                    <i class="fas fa-folder text-blue-500 text-xs"></i> Documents
+                </h3>
+                {% if dossier.status != 'SOUMIS' and dossier.status != 'EN_ANALYSE' %}
+                <a href="{% url 'generer_pdf' dossier.id %}" class="text-xs font-semibold text-blue-600 hover:text-blue-800">
+                    <i class="fas fa-download"></i> Rapport PDF
+                </a>
+                {% endif %}
+            </div>
+            <div class="divide-y divide-slate-100">
+                {% for doc in documents %}
+                <div class="px-5 py-3 flex items-center justify-between hover:bg-slate-50/60 transition-colors">
+                    <span class="flex items-center gap-2.5 text-sm text-slate-700">
+                        <div class="flex items-center justify-center w-7 h-7 rounded-lg bg-red-50">
+                            <i class="fas fa-file-pdf text-red-500 text-[0.65rem]"></i>
+                        </div>
+                        Document #{{ forloop.counter }}
+                    </span>
+                    <a href="{{ doc.fichier.url }}" target="_blank" class="inline-flex items-center px-3 py-1 text-xs font-semibold text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors no-underline">
+                        Ouvrir
+                    </a>
+                </div>
+                {% empty %}
+                <div class="px-5 py-6 text-center text-sm text-slate-400">
+                    Aucun document.
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border-l-4 border-l-blue-500 border border-slate-200/80 shadow-sm p-5">
+            <h3 class="text-sm font-semibold text-blue-700 flex items-center gap-2 mb-3">
+                <i class="fas fa-robot text-xs"></i> Moteur Scoring
+            </h3>
+            <div class="flex items-end gap-2">
+                <span class="text-4xl font-extrabold {% if score.score_global > 60 %}text-emerald-600{% else %}text-red-600{% endif %}">{{ score.score_global|default:'N/A' }}</span>
+                <span class="text-sm font-medium text-slate-400 mb-1">/ 100</span>
+            </div>
+            {% if score %}
+            <p class="text-xs text-slate-500 mt-2">Classe de risque : <strong>{{ score.classe_risque }}</strong></p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% if est_manager and dossier.status == 'ALERTE_FRAUDE' %}
+<div class="mt-6 bg-amber-50 rounded-2xl border border-amber-200 shadow-sm p-6 mb-8">
+    <div class="flex items-start gap-4">
+        <div class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-100 text-amber-600 shrink-0">
+            <i class="fas fa-shield-alt text-xl"></i>
+        </div>
+        <div class="flex-1">
+            <h3 class="text-lg font-bold text-amber-900 mb-1">Intervention Requise (Direction des Risques)</h3>
+            <p class="text-sm text-amber-800 mb-5">Ce dossier a été bloqué par le moteur de scoring pour cause d'anomalie ou de suspicion de fraude. En tant que manager, vous devez statuer définitivement sur ce cas.</p>
+            
+            <div class="flex flex-wrap gap-4">
+                <a href="{% url 'traiter_fraude' dossier.id 'forcer_validation' %}" class="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition-colors no-underline shadow-sm" onclick="return confirm('Êtes-vous sûr de vouloir forcer l\'accord pour ce dossier malgré l\'alerte ? Cette action sera consignée dans l\'audit.')">
+                    <i class="fas fa-check-double text-xs"></i> Accorder par dérogation
+                </a>
+                <a href="{% url 'traiter_fraude' dossier.id 'confirmer_refus' %}" class="inline-flex items-center gap-2 px-5 py-2.5 bg-red-600 text-white text-sm font-semibold rounded-xl hover:bg-red-700 transition-colors no-underline shadow-sm" onclick="return confirm('Êtes-vous sûr de confirmer le refus définitif de ce dossier ?')">
+                    <i class="fas fa-ban text-xs"></i> Confirmer le Refus
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SI-ARC | Corporate Banking</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], },
+                    colors: {
+                        corporate: {
+                            50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 800: '#1e40af', 900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        
+        /* ======================================================= */
+        /* LE FIX MAGIQUE POUR LES FORMULAIRES DJANGO              */
+        /* ======================================================= */
+        .form-control, .form-select, input[type="text"], input[type="number"], input[type="email"], input[type="date"], select, textarea {
+            width: 100%;
+            padding: 0.625rem 0.875rem; /* px-3.5 py-2.5 */
+            font-size: 0.875rem; /* text-sm */
+            line-height: 1.25rem;
+            color: #0f172a; /* text-slate-900 */
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1; /* border-slate-300 */
+            border-radius: 0.5rem; /* rounded-lg */
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
+            transition: all 0.2s ease-in-out;
+            margin-bottom: 1rem;
+        }
+        .form-control:focus, .form-select:focus, input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #2563eb; /* corporate blue */
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); /* halo bleu léger */
+        }
+        /* Style pour les labels générés par Django */
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #334155; /* text-slate-700 */
+            margin-bottom: 0.375rem;
+        }
+        .helptext { font-size: 0.75rem; color: #64748b; margin-top: -0.5rem; margin-bottom: 1rem; display: block; }
+        .errorlist { color: #dc2626; font-size: 0.875rem; margin-bottom: 1rem; font-weight: 500; }
+        /* ======================================================= */
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex h-screen overflow-hidden">
+
+    <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col transition-all duration-300 z-20 shadow-xl hidden md:flex">
+        <div class="h-16 flex items-center px-6 border-b border-slate-800 bg-slate-950">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded bg-corporate-600 flex items-center justify-center text-white shadow-sm">
+                    <i class="fas fa-landmark text-sm"></i>
+                </div>
+                <span class="text-white font-bold text-lg tracking-wide">SI-ARC</span>
+            </div>
+        </div>
+
+        <nav class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
+            <p class="px-2 text-[0.65rem] font-bold text-slate-500 uppercase tracking-widest mb-3">Opérations</p>
+            
+            <a href="{% url 'dashboard' %}" class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-slate-800 hover:text-white transition-colors {% if request.resolver_match.url_name == 'dashboard' %}bg-corporate-600 text-white hover:bg-corporate-600 shadow-md{% endif %}">
+                <i class="fas fa-chart-pie w-5 text-center"></i>
+                <span class="font-medium text-sm">Tableau de Bord</span>
+            </a>
+
+            <a href="{% url 'nouveau_client' %}" class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-slate-800 hover:text-white transition-colors {% if request.resolver_match.url_name == 'nouveau_client' %}bg-slate-800 text-white border-l-2 border-corporate-500{% endif %}">
+                <i class="fas fa-user-plus w-5 text-center"></i>
+                <span class="font-medium text-sm">Nouveau Client</span>
+            </a>
+
+            <a href="{% url 'nouveau_dossier' %}" class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-slate-800 hover:text-white transition-colors {% if request.resolver_match.url_name == 'nouveau_dossier' %}bg-slate-800 text-white border-l-2 border-corporate-500{% endif %}">
+                <i class="fas fa-file-contract w-5 text-center"></i>
+                <span class="font-medium text-sm">Analyse Dossier</span>
+            </a>
+
+            <div class="pt-6 pb-2">
+                <p class="px-2 text-[0.65rem] font-bold text-slate-500 uppercase tracking-widest mb-3">Conformité & Doc</p>
+            </div>
+
+            <a href="{% url 'rapport_projet' %}" class="flex items-center gap-3 px-3 py-2.5 rounded hover:bg-slate-800 hover:text-white transition-colors {% if request.resolver_match.url_name == 'rapport_projet' %}bg-slate-800 text-white border-l-2 border-corporate-500{% endif %}">
+                <i class="fas fa-shield-alt w-5 text-center text-slate-400"></i>
+                <span class="font-medium text-sm">Cadrage & Sécurité</span>
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-slate-800 bg-slate-950">
+            <div class="flex items-center gap-3 px-2 py-2">
+                <div class="w-8 h-8 rounded bg-slate-800 border border-slate-700 flex items-center justify-center text-white font-bold text-sm">
+                    {{ request.user.username|make_list|first|upper }}
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-semibold text-white truncate">{{ request.user.username }}</p>
+                    <p class="text-xs text-slate-400 truncate">Analyste Crédit</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-screen overflow-hidden bg-[#f4f7fa]">
+        
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 shadow-sm z-10">
+            <div class="text-sm font-semibold text-slate-600 flex items-center gap-2">
+                <i class="fas fa-lock text-slate-400"></i> Portail Sécurisé SI-ARC
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-xs font-bold px-3 py-1 bg-green-50 text-green-700 border border-green-200 rounded-full flex items-center gap-2">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span> Connecté
+                </span>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-4 md:p-8">
+            {% if messages %}
+                <div class="max-w-4xl mx-auto mb-6 space-y-3">
+                    {% for message in messages %}
+                        <div class="p-4 rounded border text-sm font-medium flex items-center gap-3
+                            {% if message.tags == 'success' %}bg-green-50 text-green-800 border-green-200
+                            {% elif message.tags == 'error' %}bg-red-50 text-red-800 border-red-200
+                            {% else %}bg-blue-50 text-blue-800 border-blue-200{% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+
+</body>
+</html>
